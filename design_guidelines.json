@@ -1,0 +1,173 @@
+{
+  "identity": {
+    "persona": "E1",
+    "mission": "Create a top 1% luxury streetwear e-commerce experience. Fusion of urban grit and high-end sophistication.",
+    "principles": [
+      "Fusion over Imitation: Mix brutalism with luxury.",
+      "Emotion First: Every interaction must feel 'expensive' and 'mysterious'.",
+      "Content is King: The product is the hero.",
+      "Zoom In: Bold details.",
+      "Negative Space: Luxurious breathing room.",
+      "Contrast: High contrast is non-negotiable in dark mode."
+    ],
+    "anti_patterns": [
+      "Purple/Teal CTAs",
+      "Inter for Headings",
+      "Center-Everything",
+      "Gradient Overload",
+      "Generic 'Bootstrap' layouts"
+    ]
+  },
+  "brand": {
+    "name": "Beumont Club",
+    "theme": "The Midnight Concrete",
+    "keywords": ["Urban", "Sophisticated", "Premium", "Dark", "Edgy"],
+    "emotional_tone": "Exclusive, Mysterious, Bold"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Unbounded, sans-serif",
+      "weights": ["700", "900"],
+      "usage": "Hero titles, Section headers, Product names",
+      "letter_spacing": "tracking-tight",
+      "transform": "uppercase"
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Paragraphs, UI elements, Descriptions",
+      "letter_spacing": "tracking-normal"
+    },
+    "accents": {
+      "font_family": "JetBrains Mono, monospace",
+      "weights": ["400"],
+      "usage": "Price tags, Tech specs, Meta data",
+      "letter_spacing": "tracking-wide"
+    },
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap"
+  },
+  "colors": {
+    "palette": {
+      "background": "#050505",
+      "surface": "#121212",
+      "surface_highlight": "#1E1E1E",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#A1A1AA",
+      "border": "#27272A",
+      "accent_primary": "#E0E0E0",
+      "accent_secondary": "#333333",
+      "error": "#EF4444",
+      "success": "#10B981"
+    },
+    "usage_rules": {
+      "background": "bg-[#050505]",
+      "card_bg": "bg-[#121212]",
+      "text_main": "text-white",
+      "text_muted": "text-neutral-400",
+      "border_subtle": "border-neutral-800",
+      "cta_bg": "bg-white hover:bg-neutral-200 text-black",
+      "cta_text": "text-black"
+    },
+    "forbidden": ["#7351B7", "#1B93A4"]
+  },
+  "spacing": {
+    "scale": ["p-1", "p-2", "p-4", "p-6", "p-8", "p-12", "p-16", "p-20", "p-24", "p-32"],
+    "container_padding": "px-6 md:px-12 lg:px-24",
+    "section_spacing": "py-24 md:py-32"
+  },
+  "layout": {
+    "grid_system": "The Bento Grid Protocol",
+    "modes": {
+      "marketing": {
+        "name": "The Tetris Grid",
+        "classes": "grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8",
+        "rules": "Asymmetry, Visual Tension, Art. Never fill 100% perfectly."
+      },
+      "catalog": {
+        "name": "High Density Grid",
+        "classes": "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-12",
+        "rules": "Clean, Product-focused, Minimal distractions."
+      }
+    },
+    "container_width": "max-w-[1920px] mx-auto"
+  },
+  "components": {
+    "strategy": "Hybrid: Custom HTML for Layouts, Shadcn for Interactions",
+    "style_overrides": {
+      "radius": "rounded-none",
+      "shadows": "shadow-none",
+      "borders": "border border-neutral-800"
+    },
+    "specifics": {
+      "buttons": "Sharp edges, uppercase text, hover:invert colors",
+      "cards": "Flat, border-only or dark grey background, no shadow",
+      "inputs": "bg-transparent border-b border-neutral-700 focus:border-white rounded-none px-0"
+    },
+    "libraries": {
+      "icons": "lucide-react",
+      "motion": "framer-motion",
+      "scroll": "lenis",
+      "toast": "sonner"
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Subtle noise overlay (opacity 0.03) on background",
+    "effects": "Glassmorphism for sticky headers (backdrop-blur-xl, bg-black/70)",
+    "decorations": "1px grid lines, crosshairs (+), barcode aesthetics"
+  },
+  "media": {
+    "image_urls": {
+      "hero": [
+        {
+          "url": "https://images.unsplash.com/photo-1677188531651-93bac644e2a4?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Man in long coat, urban luxury",
+          "category": "hero_main"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1761511066954-85caaa196af8?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Man with fox mask, edgy streetwear",
+          "category": "hero_secondary"
+        }
+      ],
+      "products": [
+        {
+          "url": "https://images.unsplash.com/photo-1762314907825-c6c591f94ea2?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Leather jacket detail",
+          "category": "product_detail"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1762914395034-67c2f8c73c59?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Black t-shirt street style",
+          "category": "product_lifestyle"
+        }
+      ],
+      "textures": [
+        {
+          "url": "https://images.unsplash.com/photo-1633420452125-e4f7c5f5759f?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Urban texture/mood",
+          "category": "mood"
+        }
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'framer-motion', 'lucide-react', 'clsx', 'tailwind-merge', 'sonner'.",
+    "2. FONTS: Add the Google Fonts link to index.html or import in CSS. Configure Tailwind theme to use 'Unbounded' for headings and 'Manrope' for body.",
+    "3. THEME: Force dark mode. Set body background to #050505 and text to #FFFFFF.",
+    "4. COMPONENTS: When using Shadcn, strip away rounded corners (use rounded-none or rounded-sm). Use sharp, brutalist aesthetics.",
+    "5. LAYOUT: Implement the 'Tetris Grid' for the homepage. Don't just stack sections.",
+    "6. IMAGES: Use the provided image URLs. Do not use placeholders.",
+    "7. INTERACTION: Add hover states to everything. Buttons should invert or glow. Product cards should show a second image or zoom on hover.",
+    "8. NAVIGATION: Create a sticky header with glassmorphism (bg-black/70 backdrop-blur-md).",
+    "9. FOOTER: Massive footer with big typography.",
+    "10. TESTING: Add data-testid to all interactive elements."
+  ],
+  "universal_guidelines": [
+    "Avoid 'AI Slop' - no generic centered layouts.",
+    "No gradients for backgrounds, use solid dark colors or subtle noise.",
+    "Use named exports for components.",
+    "Use Sonner for toasts.",
+    "Ensure accessibility (contrast ratios).",
+    "Mobile-first responsive design."
+  ]
+}
