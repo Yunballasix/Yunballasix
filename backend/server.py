@@ -321,13 +321,14 @@ async def add_to_cart(item: CartItem, user=Depends(get_current_user)):
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
     
-    cart = await db.carts.find_one({"user_id": user["id"]})
+    cart = await db.carts.find_one({"user_id": user["id"]}, {"_id": 0})
     if not cart:
         cart = {
             "id": str(uuid.uuid4()),
             "user_id": user["id"],
             "items": [],
-            "total": 0.0
+            "total": 0.0,
+            "updated_at": datetime.now(timezone.utc).isoformat()
         }
     
     # Check if item already exists
@@ -355,17 +356,20 @@ async def add_to_cart(item: CartItem, user=Depends(get_current_user)):
     cart["total"] = total
     cart["updated_at"] = datetime.now(timezone.utc).isoformat()
     
+    # Remove _id if it exists (from MongoDB)
+    cart_to_save = {k: v for k, v in cart.items() if k != "_id"}
+    
     await db.carts.update_one(
         {"user_id": user["id"]},
-        {"$set": cart},
+        {"$set": cart_to_save},
         upsert=True
     )
     
-    return {"message": "Item added to cart", "cart": cart}
+    return {"message": "Item added to cart", "cart": cart_to_save}
 
 @api_router.put("/cart/update")
 async def update_cart_item(item: CartItem, user=Depends(get_current_user)):
-    cart = await db.carts.find_one({"user_id": user["id"]})
+    cart = await db.carts.find_one({"user_id": user["id"]}, {"_id": 0})
     if not cart:
         raise HTTPException(status_code=404, detail="Cart not found")
     
