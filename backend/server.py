@@ -385,16 +385,18 @@ async def update_cart_item(item: CartItem, user=Depends(get_current_user)):
     cart["total"] = total
     cart["updated_at"] = datetime.now(timezone.utc).isoformat()
     
+    cart_to_save = {k: v for k, v in cart.items() if k != "_id"}
+    
     await db.carts.update_one(
         {"user_id": user["id"]},
-        {"$set": cart}
+        {"$set": cart_to_save}
     )
     
-    return {"message": "Cart updated", "cart": cart}
+    return {"message": "Cart updated", "cart": cart_to_save}
 
 @api_router.delete("/cart/remove/{product_id}")
 async def remove_from_cart(product_id: str, size: str, color: str, user=Depends(get_current_user)):
-    cart = await db.carts.find_one({"user_id": user["id"]})
+    cart = await db.carts.find_one({"user_id": user["id"]}, {"_id": 0})
     if not cart:
         raise HTTPException(status_code=404, detail="Cart not found")
     
@@ -402,9 +404,11 @@ async def remove_from_cart(product_id: str, size: str, color: str, user=Depends(
     cart["total"] = sum(i["price"] * i["quantity"] for i in cart["items"])
     cart["updated_at"] = datetime.now(timezone.utc).isoformat()
     
+    cart_to_save = {k: v for k, v in cart.items() if k != "_id"}
+    
     await db.carts.update_one(
         {"user_id": user["id"]},
-        {"$set": cart}
+        {"$set": cart_to_save}
     )
     
     return {"message": "Item removed from cart"}
